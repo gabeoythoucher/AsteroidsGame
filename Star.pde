@@ -1,14 +1,12 @@
 class Star{
-  private float x,y,r,g,b;
+  private int x,y;
   public Star(){
-    r = (float)Math.random()*255;
-    g = (float)Math.random()*255;
-    b = (float)Math.random()*255;
-    x = (float)Math.random()*width;
-    y =(float) Math.random()*height;
+    x = (int)(Math.random()*width);
+    y = (int)(Math.random()*height);
   }
   public void show(){
-    fill(r,g,b);
+    fill(255,255,255);
+    noStroke();
     ellipse(x,y,2,2);
   }
 }
