@@ -1,10 +1,10 @@
 //your variable declarations here
 Spaceship bob;
-asteriod[] greg = new asteriod[3];
-decor[] circ= new decor[greg.length];
+ArrayList<asteriod> greg = new ArrayList <asteriod>();
+ArrayList<decor> circ = new ArrayList <decor>();
 decor arrow;
-Star[] george = new Star[30];
-ArrayList<Bullet> jon;
+ArrayList<Star> george = new ArrayList<Star>();
+ArrayList<Bullet> jon = new ArrayList<Bullet>();
 
 public boolean accelerating,turningLeft,turningRight, shooting;
 public void keyPressed() {
@@ -45,16 +45,15 @@ public void setup()
 {
   size(1200,700);
   bob = new Spaceship(255);
-  for(int i = 0;i<greg.length;i++){
-    greg[i] = new asteriod();
+  for(int i = 0;i<3;i++){
+    greg.add(new asteriod());
   }
-  for(int i =0; i<=circ.length-1;i++){
-    circ[i] = new decor(greg[i],0,0,255,0,0,false);
+  for(int i =0; i<=greg.size()-1;i++){
+    circ.add(new decor(greg.get(i),0,0,255,0,0,false));
   }
   arrow = new decor(bob,0,0,0,255,0,false);
-  jon = new ArrayList<Bullet>();
-  for(int i =0;i< george.length;i++){
-    george[i]= new Star();
+  for(int i =0;i< 50;i++){
+    george.add(new Star());
   }
   pixelDensity(1);
 }//           end of setup
@@ -68,8 +67,8 @@ public void draw()
   background(1);
   bob.move();
   arrow.move();
-  for(int i =0;i< george.length;i++){
-    george[i].show();
+  for(int i =0;i< george.size();i++){
+    george.get(i).show();
   }// stars
   bob.show();
   arrow.show();
@@ -79,13 +78,15 @@ public void draw()
     jon.get(i).show();
   }
   
-  for(int i = 0;i<greg.length;i++){
-    greg[i].move();
-    greg[i].show();
-    circ[i].move();
-    circ[i].show();
+  for(int i = 0;i<greg.size();i++){
+    greg.get(i).move();
+    greg.get(i).show();
+    circ.get(i).move();
+    circ.get(i).show();
   }// asteriod and center of asteriod show and move
- 
+  noStroke();
+  fill(0);
+  rect(0,-2,width,4);
   
   
 
@@ -93,59 +94,25 @@ float dRadians = radians((float)bob.myPointDirection);
 float cosAngle = cos(dRadians);
 float sinAngle = sin(dRadians);
 
-for (int i = 0; i < 6; i++) {
-  float localX = bob.importantXPoints[i];
-  float localY = bob.importantYPoints[i];
-  int screenX = (int)bob.myCenterX + (int)(localX * cosAngle - localY * sinAngle);
-  int screenY = (int)bob.myCenterY + (int)(localX * sinAngle + localY * cosAngle);
-  fill(0, 255, 0);
-  noStroke();
-  //ellipse(screenX, screenY, 5, 5);
+  for (int i = 0; i < 6; i++) {
+    float localX = bob.importantXPoints[i];
+    float localY = bob.importantYPoints[i];
+    int screenX = (int)bob.myCenterX + (int)(localX * cosAngle - localY * sinAngle);
+    int screenY = (int)bob.myCenterY + (int)(localX * sinAngle + localY * cosAngle);
+    fill(0, 255, 0);
+    noStroke();
+    //ellipse(screenX, screenY, 5, 5);
   
   
-  if (pointcrashed(screenX, screenY)) {
-    fill(255, 0, 0);
-    ellipse(screenX, screenY, 10, 10);
-    println(i);
-    println("(" + localX + ", " + localY + "," + "3" + "3" + ")");
-    println("(" + screenX + ", " + screenY + ")");
-    println("("+ bob.myXspeed + ", " + bob.myYspeed +")");
-    println();
-    noLoop();
-  }
-}
-  
-  
-  
-  
-/*  
-  fill(0);
-  noStroke();
-  //ellipse(16,12,1,1);
-  int Xpoint,Ypoint;//chect for loops stuff
-  for(int i = 0; i < 6;i++){
-    Xpoint = bob.importantXPoints[i];
-    Ypoint = bob.importantYPoints[i];
-    translate((float)bob.myCenterX,(float)bob.myCenterY);
-    float dRadians = (float)(bob.myPointDirection*(Math.PI/180));
-    rotate(dRadians);
-    fill(0,255,0);
-    //ellipse(Xpoint,Ypoint,5,5);
-    rotate(-1*dRadians);
-    if(pointcrashed(Xpoint,Ypoint)){
-      fill(255,0,0);
-      //stroke(1);
-      ellipse(Xpoint,Ypoint,10,10);
-      //error finder
-      println(bob.importantXPoints[i]);
-      println(bob.importantYPoints[i]);
+    if (pointcrashed(screenX, screenY)) {
+      fill(255, 0, 0);
+      ellipse(screenX, screenY, 10, 10);
       println(i);
-      //error finder
+      println("(" + localX + ", " + localY + "," + "3" + "3" + ")");
+      println("(" + screenX + ", " + screenY + ")");
+      println("("+ bob.myXspeed + ", " + bob.myYspeed +")");
+      println();
       noLoop();
     }
-    translate(-1*(float)bob.myCenterX, -1*(float)bob.myCenterY);
-  }//collision checker 
-  
-*/
-  
+  }   
 }
