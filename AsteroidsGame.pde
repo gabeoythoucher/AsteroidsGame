@@ -76,6 +76,16 @@ public void draw()
   for(int i = 0;i<jon.size();i++){
     jon.get(i).move();
     jon.get(i).show();
+    if(jon.get(i).myCenterX>width||jon.get(i).myCenterX<0||jon.get(i).myCenterY>height||jon.get(i).myCenterY<0){
+      jon.remove(i);
+    } 
+  }
+  for(int i = 0; i<jon.size();i++){
+    if(pointcrashed((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY)){
+      ellipse((float)jon.get(i).myCenterX,(float)jon.get(i).myCenterY,10,10);
+      jon.remove(i);
+      i--;
+    }
   }
   
   for(int i = 0;i<greg.size();i++){
