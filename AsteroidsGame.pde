@@ -41,6 +41,15 @@ public boolean pointcrashed(int X,int Y){
   return (r == g && g == b && r == 125);
 }// color checker
 
+
+public void closeststroid(int X, int Y, ArrayList<asteriod> list){
+  int closest[];
+  for(int i = 1 ; i< list.size();i++){
+    
+  }
+}
+
+
 public void setup() 
 {
   size(1200,700);
@@ -96,8 +105,8 @@ public void draw()
     //ellipse((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY,3,3);
     if(pointcrashed((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY)){
       jon.remove(i);
+      fill(255);
       ellipse((float)jon.get(i).myCenterX,(float)jon.get(i).myCenterY,10,10);
-      i--;
     }
   }
 
