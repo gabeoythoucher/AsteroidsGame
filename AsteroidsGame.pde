@@ -80,13 +80,7 @@ public void draw()
       jon.remove(i);
     } 
   }
-  for(int i = 0; i<jon.size();i++){
-    if(pointcrashed((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY)){
-      ellipse((float)jon.get(i).myCenterX,(float)jon.get(i).myCenterY,10,10);
-      jon.remove(i);
-      i--;
-    }
-  }
+  
   
   for(int i = 0;i<greg.size();i++){
     greg.get(i).move();
@@ -98,7 +92,14 @@ public void draw()
   fill(0);
   rect(0,-2,width,4);
   
-  
+  for(int i = 0; i<jon.size();i++){
+    //ellipse((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY,3,3);
+    if(pointcrashed((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY)){
+      jon.remove(i);
+      ellipse((float)jon.get(i).myCenterX,(float)jon.get(i).myCenterY,10,10);
+      i--;
+    }
+  }
 
 float dRadians = radians((float)bob.myPointDirection);
 float cosAngle = cos(dRadians);
