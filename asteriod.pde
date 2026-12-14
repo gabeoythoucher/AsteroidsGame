@@ -5,8 +5,8 @@ class asteriod extends Floater  {
   private float size;
   float[] angles = new float[12];
   double turn;
-  public asteriod(){
-  size = (float)Math.random()*20+10;
+  public asteriod(int min){
+  size = (float)Math.random()*20+min;
     for (int i = lengths.length - 1;i>0;i--){
       int j = int(random(i+1));
       float temp = lengths[i];
