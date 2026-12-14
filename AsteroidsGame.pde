@@ -42,11 +42,16 @@ public boolean pointcrashed(int X,int Y){
 }// color checker
 
 
-public void closeststroid(int X, int Y, ArrayList<asteriod> list){
-  int closest[];
+public void closeststroid(float X, float Y, ArrayList<asteriod> list){
+  float cls = dist(X,Y,(float)list.get(0).myCenterX,(float)list.get(0).myCenterY);
+  int num = 0;
   for(int i = 1 ; i< list.size();i++){
-    
+    if(cls>dist(X,Y,(float)list.get(i).myCenterX,(float)list.get(i).myCenterY)){
+      cls = dist(X,Y,(float)list.get(i).myCenterX,(float)list.get(i).myCenterY);
+      num = i;
+    }
   }
+  list.remove(num);
 }
 
 
@@ -54,8 +59,8 @@ public void setup()
 {
   size(1200,700);
   bob = new Spaceship(255);
-  for(int i = 0;i<3;i++){
-    greg.add(new asteriod());
+  for(int i = 0;i<30;i++){
+    greg.add(new asteriod(10));
   }
   for(int i =0; i<=greg.size()-1;i++){
     circ.add(new decor(greg.get(i),0,0,255,0,0,false));
@@ -104,9 +109,10 @@ public void draw()
   for(int i = 0; i<jon.size();i++){
     //ellipse((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY,3,3);
     if(pointcrashed((int)jon.get(i).myCenterX,(int)jon.get(i).myCenterY)){
-      jon.remove(i);
       fill(255);
       ellipse((float)jon.get(i).myCenterX,(float)jon.get(i).myCenterY,10,10);
+      closeststroid((float)jon.get(i).myCenterX,(float)jon.get(i).myCenterY,greg);
+      jon.remove(i);
     }
   }
 
